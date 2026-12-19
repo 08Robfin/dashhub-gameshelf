@@ -1,6 +1,8 @@
-<img src="logo.svg" alt="" width="80">
+<p align="center">
+  <img src="https://raw.githubusercontent.com/08Robfin/dashhub-gameshelf/5b1baccd7963883c8c74b78da712b587a4341408/logo.svg" alt="GameShelf" width="96" height="96">
+</p>
 
-# GameShelf for DashHub
+<h1 align="center">GameShelf for DashHub</h1>
 
 Browse installed Steam, Epic Games, Xbox and custom Windows games from one [DashHub](https://github.com/alexistb2904/DashHub) widget. Tap a cover to open the game page or launch directly from your deck.
 
