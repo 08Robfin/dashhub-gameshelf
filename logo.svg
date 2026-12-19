@@ -1,11 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="GameShelf">
-  <rect width="256" height="256" rx="56" fill="#10192d"/>
-  <g fill="none" stroke-width="11" stroke-linecap="round">
-    <path d="M53 156V80q0-12 12-12h126q12 0 12 12v76" stroke="#5895ed"/>
-    <path d="M77 46h102" stroke="#98c4ff"/>
-    <path d="M40 211h176" stroke="#66e6c4"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">GameShelf</title>
+  <defs>
+    <linearGradient id="ink" x2="0" y2="1">
+      <stop stop-color="#21213f"/>
+      <stop offset="1" stop-color="#0d0e20"/>
+    </linearGradient>
+    <linearGradient id="case" x2="0" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d9dcff"/>
+    </linearGradient>
+    <linearGradient id="violet" x2="0" y2="1">
+      <stop stop-color="#ad8aff"/>
+      <stop offset="1" stop-color="#6745fa"/>
+    </linearGradient>
+    <path id="wing" d="M65 72 42 78Q28 82 32 96L54 178Q56 185 65 187Z"/>
+  </defs>
+  <rect width="256" height="256" rx="57" fill="url(#ink)"/>
+  <g fill="url(#violet)">
+    <use href="#wing"/>
+    <use href="#wing" transform="translate(256) scale(-1 1)"/>
   </g>
-  <path fill="#66e6c4" d="M77 89h102q21 0 27 24l12 50c6 25-21 37-37 21l-22-22H97l-22 22c-16 16-43 4-37-21l12-50q6-24 27-24Z"/>
-  <path stroke="#10192d" stroke-width="12" stroke-linecap="round" d="M73 128h30m-15-15v30"/>
-  <g fill="#10192d"><circle cx="158" cy="137" r="8"/><circle cx="179" cy="118" r="8"/></g>
+  <rect x="74" y="58" width="108" height="140" rx="19" fill="url(#case)"/>
+  <path fill="#17172f" d="M111 103H145C156 103 163 109 166 121L171 143C174 156 161 163 152 154L142 144H114L104 154C95 163 82 156 85 143L90 121C93 109 100 103 111 103Z"/>
+  <path d="M100 124H116M108 116V132" fill="none" stroke="#f7f8ff" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#b09aff"><circle cx="143" cy="129" r="4.5"/><circle cx="153" cy="119" r="4.5"/></g>
 </svg>
