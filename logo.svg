@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="GameShelf">
+  <rect width="256" height="256" rx="56" fill="#10192d"/>
+  <g fill="none" stroke-width="11" stroke-linecap="round">
+    <path d="M53 156V80q0-12 12-12h126q12 0 12 12v76" stroke="#5895ed"/>
+    <path d="M77 46h102" stroke="#98c4ff"/>
+    <path d="M40 211h176" stroke="#66e6c4"/>
+  </g>
+  <path fill="#66e6c4" d="M77 89h102q21 0 27 24l12 50c6 25-21 37-37 21l-22-22H97l-22 22c-16 16-43 4-37-21l12-50q6-24 27-24Z"/>
+  <path stroke="#10192d" stroke-width="12" stroke-linecap="round" d="M73 128h30m-15-15v30"/>
+  <g fill="#10192d"><circle cx="158" cy="137" r="8"/><circle cx="179" cy="118" r="8"/></g>
+</svg>

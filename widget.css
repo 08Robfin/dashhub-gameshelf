@@ -1,0 +1,596 @@
+.gameshelf-cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--raise);
+  aspect-ratio: 2 / 3;
+}
+
+.gameshelf-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.78) saturate(0.9);
+}
+
+.gameshelf-cover-name {
+  display: -webkit-box;
+  padding: 6px;
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: calc(12px * var(--ts, 1));
+  text-align: center;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.gameshelf-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(72px, 16cqw, 140px), 1fr));
+  align-content: start;
+  gap: 10px;
+  padding: 10px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  touch-action: pan-y;
+}
+
+.gameshelf-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  border-radius: 10px;
+  transition: transform 120ms var(--ease);
+}
+
+.gameshelf-card:active {
+  transform: scale(0.96);
+}
+
+.gameshelf-card.on .gameshelf-cover {
+  outline: 3px solid var(--accent-hi);
+  outline-offset: -3px;
+}
+
+.gameshelf-card-name {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: calc(12px * var(--ts, 1));
+  text-align: left;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.gameshelf-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--raise);
+  color: var(--text-2);
+}
+
+.gameshelf-bar {
+  position: absolute;
+  right: 6px;
+  bottom: 8px;
+  left: 6px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--raise);
+}
+
+.gameshelf-grid.names .gameshelf-bar {
+  bottom: 28px;
+}
+
+.gameshelf-bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--text-2);
+}
+
+@container (max-height: 74px) {
+  .gameshelf-grid {
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .gameshelf-card-name,
+  .gameshelf-badge {
+    display: none;
+  }
+
+  .gameshelf-grid.names .gameshelf-bar {
+    bottom: 6px;
+  }
+}
+
+.gameshelf-game {
+  flex-direction: row;
+  gap: 28px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.gameshelf-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.gameshelf-side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 20px;
+  width: clamp(180px, 24vw, 360px);
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.gameshelf-game-cover {
+  flex: none;
+  width: min(100%, 38vh);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.35);
+}
+
+.gameshelf-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gameshelf-stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-2);
+}
+
+.gameshelf-stat > span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.gameshelf-stat small {
+  font-size: calc(12px * var(--ts, 1));
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.gameshelf-stat b {
+  color: var(--text);
+  font-size: calc(16px * var(--ts, 1));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.gameshelf-progress {
+  display: block;
+  height: 5px;
+  margin-top: 4px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--raise);
+}
+
+.gameshelf-progress i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.gameshelf-game-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.gameshelf-game-text .sheet-title {
+  font-size: calc(30px * var(--ts, 1));
+  font-weight: 600;
+}
+
+.gameshelf-play {
+  display: flex;
+  flex: none;
+  align-items: center;
+  align-self: flex-start;
+  justify-content: center;
+  gap: 10px;
+  min-width: 240px;
+  min-height: 60px;
+  padding: 0 32px;
+  border-radius: var(--r);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: calc(18px * var(--ts, 1));
+  transition: transform 120ms var(--ease);
+}
+
+.gameshelf-play:active {
+  transform: scale(0.98);
+}
+
+.gameshelf-stop {
+  background: var(--raise);
+  color: var(--text);
+}
+
+.gameshelf-stop svg {
+  color: var(--accent-hi);
+}
+
+.gameshelf-about {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.gameshelf-about > p {
+  max-width: 80ch;
+  margin: 0;
+  color: var(--text-2);
+  font-size: calc(15px * var(--ts, 1));
+  line-height: 1.5;
+}
+
+.gameshelf-about > .gameshelf-meta {
+  margin-top: -8px;
+  font-size: calc(14px * var(--ts, 1));
+}
+
+.gameshelf-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gameshelf-tags li {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--tile);
+  color: var(--text-2);
+  font-size: calc(13px * var(--ts, 1));
+}
+
+.gameshelf-tags .gameshelf-score {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.gameshelf-shots {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+
+.gameshelf-shots img {
+  flex: none;
+  height: clamp(140px, 30vh, 300px);
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background: var(--raise);
+  object-fit: cover;
+  scroll-snap-align: start;
+}
+
+.gameshelf-ach h3 {
+  display: flex;
+  gap: 10px;
+  margin: 0 0 10px;
+  font-size: calc(17px * var(--ts, 1));
+  font-weight: 600;
+}
+
+.gameshelf-ach h3 span {
+  color: var(--text-2);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.gameshelf-ach ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gameshelf-ach li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--tile);
+}
+
+.gameshelf-ach li > img,
+.gameshelf-ach li > svg {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  color: var(--accent-hi);
+}
+
+.gameshelf-ach li > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.gameshelf-ach b {
+  font-size: calc(14px * var(--ts, 1));
+  font-weight: 500;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+.gameshelf-ach small {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: calc(12px * var(--ts, 1));
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.gameshelf-ach .locked {
+  opacity: 0.5;
+}
+
+.gameshelf-ach .locked > img {
+  filter: grayscale(1);
+}
+
+@media (max-width: 760px) {
+  .gameshelf-game {
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+  }
+
+  .gameshelf-side {
+    flex-direction: row;
+    width: auto;
+    padding-right: 56px;
+    overflow: visible;
+  }
+
+  .gameshelf-game-cover {
+    width: clamp(90px, 28vw, 140px);
+  }
+
+  .gameshelf-stats {
+    gap: 10px;
+  }
+
+  .gameshelf-game-text {
+    flex: none;
+  }
+
+  .gameshelf-game-text .sheet-title {
+    padding-right: 0;
+    font-size: calc(22px * var(--ts, 1));
+    white-space: normal;
+  }
+
+  .gameshelf-play {
+    align-self: stretch;
+  }
+
+  .gameshelf-about {
+    flex: none;
+    overflow: visible;
+  }
+}
+
+.gameshelf-friends {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+}
+
+.gameshelf-friends-title {
+  margin: 0;
+  color: var(--text-2);
+  font-size: calc(14px * var(--ts, 1));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.gameshelf-friends ul {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: none;
+  touch-action: pan-y;
+}
+
+.gameshelf-friend {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+}
+
+.gameshelf-friend.offline,
+.gameshelf-friend.away,
+.gameshelf-friend.snooze {
+  opacity: 0.6;
+}
+
+.gameshelf-avatar {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--raise);
+  color: var(--text-2);
+  font-size: calc(15px * var(--ts, 1));
+}
+
+.gameshelf-avatar.in_game {
+  outline: 2px solid var(--accent-hi);
+  outline-offset: 2px;
+  overflow: visible;
+}
+
+.gameshelf-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  filter: brightness(0.78) saturate(0.9);
+}
+
+.gameshelf-friend-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.gameshelf-friend-text b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gameshelf-friend-text small {
+  min-width: 0;
+  text-wrap: balance;
+}
+
+.gameshelf-friend-text b {
+  font-size: calc(14px * var(--ts, 1));
+  font-weight: 500;
+}
+
+.gameshelf-friend-text small {
+  color: var(--text-2);
+  font-size: calc(13px * var(--ts, 1));
+}
+
+.gameshelf-friend.in_game small {
+  color: var(--accent-hi);
+}
+
+@container (max-height: 160px) {
+  .gameshelf-friends-title {
+    display: none;
+  }
+}
+
+@container (max-width: 180px) {
+  .gameshelf-friend-text small {
+    display: none;
+  }
+}
+
+@container (max-width: 150px) {
+  .gameshelf-friends {
+    padding: 8px;
+  }
+
+  .gameshelf-friend-text {
+    display: none;
+  }
+
+  .gameshelf-friends ul {
+    flex-flow: row wrap;
+    align-content: flex-start;
+    gap: 8px;
+  }
+
+  .gameshelf-friend {
+    height: 44px;
+  }
+}
+
+@container (max-height: 74px) {
+  .gameshelf-friends {
+    justify-content: center;
+    padding: 0 12px;
+  }
+
+  .gameshelf-friends ul {
+    display: none;
+  }
+
+  .gameshelf-friends-title {
+    display: block;
+    color: var(--text);
+    font-size: calc(16px * var(--ts, 1));
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+}
+
+.gameshelf-source {position:absolute;left:6px;bottom:6px;padding:3px 6px;border-radius:5px;background:#0a111dda;color:#fff;font:600 10px/1.25 system-ui;letter-spacing:.03em}
+.gameshelf-cover {background:linear-gradient(145deg,#31455e,#101928)}
+.gameshelf-cover-name {color:white;font-weight:600}
+.gameshelf-cover img[hidden] {display:none}
+
+.gameshelf-game .gameshelf-game-cover { display:grid; position:relative; align-self:flex-start; height:auto; aspect-ratio:2/3; min-height:120px; }
+.gameshelf-game .gameshelf-game-cover img { display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:none; }
+.gameshelf-game .gameshelf-cover-name {font-size:clamp(14px,2vw,22px); overflow-wrap:anywhere}
+.gameshelf-cover-name svg {margin-bottom:6px}
+.gameshelf-shots {padding-bottom:6px; touch-action:pan-x pan-y}
