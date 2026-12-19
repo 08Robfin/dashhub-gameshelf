@@ -594,3 +594,37 @@
 .gameshelf-game .gameshelf-cover-name {font-size:clamp(14px,2vw,22px); overflow-wrap:anywhere}
 .gameshelf-cover-name svg {margin-bottom:6px}
 .gameshelf-shots {padding-bottom:6px; touch-action:pan-x pan-y}
+
+/* Custom sizing is CSS-only. Keep card dimensions independent of label wrapping. */
+.gameshelf-sized-grid, .gameshelf-sized-shelf {
+  container-type: size;
+  --gs-card: var(--gs-width);
+  --gs-label: 0px;
+}
+.gameshelf-sized-grid.names, .gameshelf-sized-shelf.names { --gs-label: 36px; }
+.gameshelf-sized-grid {
+  grid-template-columns: repeat(auto-fill, min(100%, var(--gs-card)));
+  justify-content: center;
+  overflow-x: hidden;
+}
+.gameshelf-sized-shelf {
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  touch-action: pan-x;
+}
+.gameshelf-sized-shelf .gameshelf-card {
+  flex: 0 0 var(--gs-card);
+  max-width: max(24px, calc((100cqh - var(--gs-label)) / 1.5));
+}
+.gameshelf-sized-grid .gameshelf-cover, .gameshelf-sized-shelf .gameshelf-cover {
+  width: 100%;
+  min-height: 0;
+  flex: none;
+}
+@supports (width: 1cqw) {
+  .gameshelf-sized-grid, .gameshelf-sized-shelf {
+    --gs-card: calc(clamp(100px, 18cqw, 200px) * var(--gs-scale));
+  }
+}

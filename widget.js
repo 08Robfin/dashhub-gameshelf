@@ -8,7 +8,7 @@ function Cover({ game, cls }) {
   return html`
     <span class=${`gameshelf-cover ${cls ?? ""}`} aria-hidden="true">
       <span class="gameshelf-cover-name"><${Icon} name="gamepad" size=${30} /><br />${game.name}</span>
-      <img key=${game.id} src=${cover(game.id)} alt="" loading="eager" decoding="async" onError=${(e) => e.currentTarget.style.display = "none"} />
+      <img key=${game.id} src=${cover(game.id)} alt="" loading=${cls ? "eager" : "lazy"} decoding="async" onError=${(e) => e.currentTarget.style.display = "none"} />
       <b class="gameshelf-source">${game.source}</b>
     </span>`;
 }
@@ -117,32 +117,22 @@ function GameSheet({ w, id, close }) {
     </div>`;
 }
 
-function scaledGrid(fit, scale, shelf, el, names) {
-  if (scale === 1) return fit;
-  // Start from DashHub's normal column width, including its 10px gaps.
-  const columns = fit?.gridTemplateColumns?.match(/^repeat\((\d+),\s*(?:(\d+)px|minmax)/);
-  const count = Number(columns?.[1]);
-  const width = Number(columns?.[2]) || parseFloat(fit?.gridAutoColumns) || 120;
-  if (shelf) {
-    const height = Math.max(1, (el?.clientHeight || 220) - 20);
-    const extra = names ? 36 : 0;
-    const size = Math.max(1, Math.min(Math.round(width * scale), Math.floor((height - extra) / 1.5)));
-    const rows = Math.max(1, Math.floor((height + 10) / (size * 1.5 + extra + 10)));
-    return {
-      gridAutoFlow: "column", gridTemplateColumns: "none", gridTemplateRows: `repeat(${rows}, auto)`,
-      gridAutoColumns: `${size}px`, justifyContent: "start", alignContent: "center",
-      overflowX: "auto", overflowY: "hidden", touchAction: "pan-x"
-    };
-  }
-  const target = count && !columns[2]
-    ? `calc(${100 * scale / count}% - ${10 * (count - 1) * scale / count}px)`
-    : `${Math.round(width * scale)}px`;
-  return {
-    gridTemplateColumns: `repeat(auto-fill, min(100%, ${target}))`,
-    justifyContent: "center", alignContent: "start", overflowX: "hidden", overflowY: "auto", touchAction: "pan-y"
-  };
+function AutoGrid({ count, shelf, cls, children }) {
+  const [grid, fit] = (useCoverGrid ?? (() => [null, {}]))(count, {
+    ratio: 1.5, min: 72, ideal: 120, scroll: shelf ? "horizontal" : "vertical", cover: ".gameshelf-cover"
+  });
+  return html`<div class=${cls} ref=${grid} style=${fit} role="group" aria-label=${t("gameshelf.library")}>${children}</div>`;
 }
 
+// Only the default layout uses DashHub's measuring hook. A saved custom size
+// must not change the dimensions that feed back into that hook.
+function GameGrid({ count, shelf, scale, names, children }) {
+  const cls = "gameshelf-grid" + (names ? " names" : "");
+  if (scale === 1) return html`<${AutoGrid} count=${count} shelf=${shelf} cls=${cls}>${children}<//>`;
+  const mode = shelf ? " gameshelf-sized-shelf" : " gameshelf-sized-grid";
+  return html`<div class=${cls + mode} style=${{"--gs-scale": String(scale), "--gs-width": Math.round(120 * scale) + "px"}}
+    data-noswipe=${shelf ? "" : undefined} role="group" aria-label=${t("gameshelf.library")}>${children}</div>`;
+}
 function Library({ w }) {
   const s = gameshelf();
   const picked = new Set((w.games ?? []).map((g) => String(g.value ?? g)));
@@ -156,11 +146,6 @@ function Library({ w }) {
     }).slice(0, Math.max(1, Number(w.count) || 100));
   const scale = Math.min(250, Math.max(75, Number(w.coverScale) || 100)) / 100;
   const shelf = w.layout === "shelf";
-  const [grid, plan] = (useCoverGrid ?? (() => [null, {}]))(games.length, { ratio: 1.5, min: 72, ideal: 120, scroll: shelf ? "horizontal" : "vertical", cover: ".gameshelf-cover" });
-  const fit = scaledGrid(plan, scale, shelf, grid?.current, w.names);
-  hooks.useLayoutEffect(() => {
-    if (shelf && scale !== 1) grid?.current?.setAttribute("data-noswipe", "");
-  });
   if (!s) return html`<${Empty} icon="gamepad" title=${t("gameshelf.steam_is_off")} hint=${t("gameshelf.turn_it_on_in_extensions")} />`;
   if (!s.found) return html`<${Empty} icon="gamepad" title=${t("gameshelf.no_steam_here")} hint=${t("gameshelf.see_extensions")} />`;
   if (!games.length) return html`<${Empty} icon="gamepad" title=${t("gameshelf.no_games_installed")} />`;
@@ -170,7 +155,7 @@ function Library({ w }) {
     else openSheet(GameSheet, { w, id: g.id });
   };
   return html`
-    <div class=${`gameshelf-grid${w.names ? " names" : ""}`} ref=${grid} style=${fit} role="group" aria-label=${t("gameshelf.library")}>
+    <${GameGrid} count=${games.length} shelf=${shelf} scale=${scale} names=${w.names}>
       ${games.map((g) => html`
         <button key=${g.id} class=${`gameshelf-card${s.running_id === g.id ? " on" : ""}`} aria-label=${g.name}
           aria-disabled=${w.tap === "none"} onClick=${() => tap(g)}>
@@ -180,7 +165,7 @@ function Library({ w }) {
             ${g.progress != null && html`<span class="gameshelf-bar"><i style=${{ width: `${g.progress * 100}%` }} /></span>`}`}
           ${w.names && html`<span class="gameshelf-card-name" data-fit="0.8">${g.name}</span>`}
         </button>`)}
-    </div>`;
+    <//>`;
 }
 
 registerWidget("gameshelf.library", Library);
